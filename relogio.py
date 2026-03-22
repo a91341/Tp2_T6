@@ -1,23 +1,26 @@
 # relogio.py
 class HoraInvalida(Exception):
     """Exceção levantada para horas inválidas."""
-def __init__(self, hora):
-    super().__init__("Mensagem de erro")
-    
+
+def __init__(self, horas):
+    self.hora = horas
+    super().__init__ (f"Horas inválidas: {horas}.")
 
 
 class MinutoInvalido(Exception):
     """Exceção levantada para minutos inválidos."""
-def __init__(self, minuto):
-    super().__init__("Mensagem de erro")
-    
 
+def __init__(self, minutos):
+    self.minutos = minutos
+    super().__init__(f"Minutos inválidos: {minutos}.")
+    
 
 class SegundoInvalido(Exception):
     """Exceção levantada para segundos inválidos."""
-def __init__(self, segundo):
-    super().__init__("Mensagem de erro")
-   
+
+def __init__(self, segundos):
+    self.segundo = segundos
+    super().__init__(f"Segundos inválidos: {segundos}.")
 
 
 class Relogio:
@@ -34,6 +37,7 @@ class Relogio:
 
     def __str__(self):
         """Retorna a hora no formato HH:MM:SS"""
+        return f"{self.horas:02d}:{self.minutos:02d}:{self.segundos:02d}"
 
     @staticmethod
     def validar_hora(horas, minutos, segundos):
