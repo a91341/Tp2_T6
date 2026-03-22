@@ -24,11 +24,8 @@ def __init__(self, segundos):
 
 
 class Relogio:
-    """
-    Classe que implementa o armazenamento e manipulação de horários.
+    """ Classe que implementa o armazenamento e manipulação de horários. """
 
-    Se for instanciada com valores inválidos, levanta uma exceção específica.
-    """
     def __init__(self, horas, minutos, segundos):
         Relogio.validar_hora(horas, minutos, segundos)
         self.horas = horas
@@ -41,17 +38,32 @@ class Relogio:
 
     @staticmethod
     def validar_hora(horas, minutos, segundos):
-        """
-        Valida se o horário é possível. Levanta exceções específicas para casos inválidos.
+        """ Validação das Horas, Minutos e Segundos. """
 
-        :param horas: int - Horas do horário.
-        :param minutos: int - Minutos do horário.
-        :param segundos: int - Segundos do horário.
-
-        :raises HoraInvalida: Se a hora é inválida (não inteiro ou fora de 0-23).
-        :raises MinutoInvalido: Se o minuto é inválido (não inteiro ou fora de 0-59).
-        :raises SegundoInvalido: Se o segundo é inválido (não inteiro ou fora de 0-59).
-        """
+        #Valição das Horas
+        if not isinstance(horas, int) or horas < 0 or horas > 23:
+            raise HoraInvalida(horas)
+        
+        # Validação dos Minutos
+        if not isinstance(minutos, int) or minutos < 0 or minutos > 59:
+            raise MinutoInvalido(minutos)
+        
+        # Validação dos Segundos
+        if not isinstance(segundos, int) or segundos < 0 or segundos > 59:
+            raise SegundoInvalido(segundos)
 
     def tick(self):
-        """Avança o relógio em um segundo."""
+        """Avança o relógio em um segundo. E logo, atualiza os minutos e horas se necessário."""
+
+        self.segundos += 1
+
+        if self.segundos >= 60:
+            self.segundos = 0
+            self.minutos += 1
+            
+            if self.minutos >= 60:
+                self.minutos = 0
+                self.horas += 1
+
+                if self.horas >= 24:
+                    self.horas = 0
