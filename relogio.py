@@ -74,3 +74,27 @@ class Relogio:
 
                 if self.hora >= 24:
                     self.hora = 0
+
+    @property
+    def formato_12h(self):
+        """Valida e devolde o horário em formato de 12h."""
+        if self.hora == 0:
+            hora = 12 
+            periodo = "AM"
+        elif self.hora < 12 :
+            hora = self.hora
+            periodo = "AM"
+        elif self.hora == 12:
+            hora = 12
+            periodo = "PM"
+        else:
+            hora = self.hora - 12
+            periodo = "PM"        
+
+        return f"{hora:02d}:{self.minuto:02d}:{self.segundo:02d} {periodo}"
+    
+    def formato(self, tipo="24h"):
+        """Permite devolver ambos formatos."""
+        if tipo == "12h":
+            return self.formato_12h()
+        return str(self)
