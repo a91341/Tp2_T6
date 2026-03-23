@@ -2,68 +2,75 @@
 class HoraInvalida(Exception):
     """Exceção levantada para horas inválidas."""
 
-def __init__(self, horas):
-    self.hora = horas
-    super().__init__ (f"Horas inválidas: {horas}.")
+    def __init__(self, hora):
+        if not isinstance (hora, int):
+            super().__init__ (f"Hora inválida: {hora!r}. A hora deve ser um número inteiro.")
+        else: 
+            super().__init__ (f"Hora inválida: {hora}. A hora deve estar entre 0 e 23. ")
+
 
 
 class MinutoInvalido(Exception):
     """Exceção levantada para minutos inválidos."""
 
-def __init__(self, minutos):
-    self.minutos = minutos
-    super().__init__(f"Minutos inválidos: {minutos}.")
+    def __init__(self, minuto):
+        if not isinstance (minuto, int):
+            super().__init__ (f"Minuto inválido: {minuto!r}. O minuto deve ser um número inteiro.")
+        else:
+            super().__init__ (f"Minuto inválido: {minuto}. O minuto deve estar entre 0 e 59.")
     
 
 class SegundoInvalido(Exception):
     """Exceção levantada para segundos inválidos."""
 
-def __init__(self, segundos):
-    self.segundo = segundos
-    super().__init__(f"Segundos inválidos: {segundos}.")
+    def __init__(self, segundo):
+        if not isinstance (segundo, int):
+            super().__init__ (f"Segundo inválido: {segundo!r}. O segundo deve ser um número inteiro.")
+        else: 
+            super().__init__ (f"Segundo inválido: {segundo}. O segundo deve estar entre 0 e 59.")
 
 
 class Relogio:
     """ Classe que implementa o armazenamento e manipulação de horários. """
 
-    def __init__(self, horas, minutos, segundos):
-        Relogio.validar_hora(horas, minutos, segundos)
-        self.horas = horas
-        self.minutos = minutos
-        self.segundos = segundos
+    def __init__(self, hora, minuto, segundo):
+        Relogio.validar_hora(hora, minuto, segundo)
+        self.hora = hora
+        self.minuto = minuto
+        self.segundo = segundo
 
     def __str__(self):
         """Retorna a hora no formato HH:MM:SS"""
-        return f"{self.horas:02d}:{self.minutos:02d}:{self.segundos:02d}"
+        return f"{self.hora:02d}:{self.minuto:02d}:{self.segundo:02d}"
 
     @staticmethod
-    def validar_hora(horas, minutos, segundos):
+    def validar_hora(hora, minuto, segundo):
         """ Validação das Horas, Minutos e Segundos. """
 
         #Valição das Horas
-        if not isinstance(horas, int) or horas < 0 or horas > 23:
-            raise HoraInvalida(horas)
+        if not isinstance(hora, int) or hora < 0 or hora > 23:
+            raise HoraInvalida(hora)
         
         # Validação dos Minutos
-        if not isinstance(minutos, int) or minutos < 0 or minutos > 59:
-            raise MinutoInvalido(minutos)
+        if not isinstance(minuto, int) or minuto < 0 or minuto > 59:
+            raise MinutoInvalido(minuto)
         
         # Validação dos Segundos
-        if not isinstance(segundos, int) or segundos < 0 or segundos > 59:
-            raise SegundoInvalido(segundos)
+        if not isinstance(segundo, int) or segundo < 0 or segundo > 59:
+            raise SegundoInvalido(segundo)
 
     def tick(self):
         """Avança o relógio em um segundo. E logo, atualiza os minutos e horas se necessário."""
 
-        self.segundos += 1
+        self.segundo += 1
 
-        if self.segundos >= 60:
-            self.segundos = 0
-            self.minutos += 1
+        if self.segundo >= 60:
+            self.segundo = 0
+            self.minuto += 1
             
-            if self.minutos >= 60:
-                self.minutos = 0
-                self.horas += 1
+            if self.minuto >= 60:
+                self.minuto = 0
+                self.hora += 1
 
-                if self.horas >= 24:
-                    self.horas = 0
+                if self.hora >= 24:
+                    self.hora = 0
